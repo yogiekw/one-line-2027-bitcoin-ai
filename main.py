@@ -24,6 +24,8 @@ def pick_output_path():
 
 
 def main():
+    text = LINE.encode("utf-8")
+    assert 1 <= len(text) <= 200, "gate: entry must be 1-200 characters"
     path = pick_output_path()
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="") as handle:
